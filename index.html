@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>For You 🧸</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* Reset and base styles */
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%; /* Prevent iOS from auto-scaling text */
+}
+
+body {
+    background: linear-gradient(135deg, #1b1025, #0f2a3d);
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    text-align: center;
+}
+
+/* Container */
+.container {
+    padding: 60px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Heading */
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    color: #ffd6e8;
+    animation: floatText 3s ease-in-out infinite;
+    text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+/* Paragraph */
+p {
+    font-size: 16px;
+    max-width: 620px;
+    margin: 22px auto;
+    line-height: 1.8;
+}
+
+.quote {
+    font-style: italic;
+    color: #ffb7cf;
+}
+
+/* Floating text animation */
+@keyframes floatText {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+/* Click note */
+.click-note {
+    margin-top: 35px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Teddy button */
+.teddy-btn {
+    font-size: 90px;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+    display: inline-block;
+    transition: transform 0.2s ease;
+    -webkit-tap-highlight-color: transparent; /* Remove iOS tap highlight */
+}
+
+/* Teddy pulse animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* Floating emojis */
+.float {
+    position: fixed;
+    bottom: -40px;
+    animation: rise linear forwards;
+    opacity: 0.95;
+    z-index: 1;
+    transform: translateZ(0); /* Smooth iOS animation */
+}
+
+/* Teddy rises */
+.mainFloat {
+    position: relative;
+    animation: rise 9s linear forwards;
+}
+
+/* Floating rise animation */
+@keyframes rise {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Instagram embed */
+#music {
+    display: none;
+    opacity: 0;
+    margin-top: 20px;
+    max-width: 320px;
+    width: 90vw;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255, 120, 170, 0.45);
+    transition: opacity 1.2s ease;
+    overflow: hidden;
+}
+
+/* Footer */
+.footer {
+    margin-top: 70px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    color: #ffd1dc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>I know you like teddy</h1>
+
+    <p class="quote">
+        “No one said only lovers can send teddy”
+    </p>
+
+    <div class="click-note">Click it won't explode</div>
+
+    <div class="teddy-btn" id="mainTeddy">🧸</div>
+
+    <!-- Instagram Reel Embed -->
+    <div id="music">
+        <blockquote class="instagram-media" 
+            data-instgrm-permalink="https://www.instagram.com/reel/DTIza6Xk8jP/" 
+            data-instgrm-version="14">
+        </blockquote>
+    </div>
+
+    <div class="footer">
+        by, ur puppy
+    </div>
+</div>
+
+<script async src="https://www.instagram.com/embed.js"></script>
+
+<script>
+const symbols = ["💓", "🧸", "🐼", "🎀", "💗"];
+let floatInterval;
+
+// Create floating emojis
+function createFloat() {
+    const el = document.createElement("div");
+    el.className = "float";
+    el.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (22 + Math.random() * 24) + "px";
+    el.style.animationDuration = (6 + Math.random() * 5) + "s";
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 12000);
+}
+
+// Open teddy function
+function openTeddy() {
+    const music = document.getElementById("music");
+    const teddy = document.getElementById("mainTeddy");
+    const note = document.querySelector(".click-note");
+
+    // Show Instagram reel
+    music.style.display = "block";
+    setTimeout(() => music.style.opacity = 1, 50);
+
+    // Hide note and disable further clicks
+    note.style.display = "none";
+    teddy.style.pointerEvents = "none";
+
+    teddy.classList.add("mainFloat");
+
+    // Start floating emojis
+    floatInterval = setInterval(createFloat, 180);
+}
+
+// Support both click and touch events for iOS
+const teddyBtn = document.getElementById("mainTeddy");
+teddyBtn.addEventListener("click", openTeddy);
+teddyBtn.addEventListener("touchstart", openTeddy);
+</script>
+
+</body>
+</html>
